@@ -1,0 +1,16 @@
+{
+  "constants": {
+    "character_close_up_seconds": {
+      "model_input_mean": 0.16854796548480763,
+      "design_value": -0.005762076087437019
+    }
+  },
+  "settings": {
+    "physical_columns": [],
+    "lower": [],
+    "upper": [],
+    "state_source": "state_transformation",
+    "state_input": "state_transformation_present"
+  },
+  "actual_demo_and_packshot": true
+}

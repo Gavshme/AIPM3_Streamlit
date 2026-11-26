@@ -71,7 +71,7 @@ def test_selected_head_design_and_exact_shap_match_every_prediction(rows, neuro_
                                details["per_repeat_scores"], atol=1e-9, rtol=0)
     assert details["actual"] == pytest.approx(neuro_result["scores"][runtime.SCORE_NAMES[task]], abs=1e-12)
     assert details["additivity_error"] < 1e-9
-    assert len(details["feature_order"]) == {"n": 9, "m": 8, "r": 7}[task]
+    assert len(details["feature_order"]) == {"n": 7, "m": 8, "r": 7}[task]
 
 
 def test_default_finished_interpretation_preserves_frozen_model(rows):
@@ -167,7 +167,7 @@ def test_state_evidence_must_agree_with_selected_legacy_reading(neuro_result, mo
 
     def force_driver(x, background, predict):
         values = np.zeros_like(x)
-        if x.shape[1] == 9:
+        if x.shape[1] == len(runtime.load_models('neuromatics').heads['n'].state['columns']):
             values[:, position] = -.02
         return values, predict(x) - values.sum(axis=1)
 

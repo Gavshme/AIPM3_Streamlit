@@ -19,12 +19,13 @@ import pandas as pd
 from .latest_manual_inputs import (LEGACY_CELEBRITY_VERSIONS, celebrity_presence,
                                    effective_feature_rows, with_celebrity_review,
                                    recall_expert_multiplier, RECALL_CELEBRITY_VERSION)
+from . import selected_neuromatics
 
 BUNDLE_DIR = Path(__file__).resolve().parent / "latest_bundle" / "20261001"
 MESSAGE_BUNDLE_DIR = Path(__file__).resolve().parent / "message_bundle" / "20261008"
 RELEASE_BUNDLE_DIR = Path(__file__).resolve().parent / "release_bundle" / "20261117"
 SCORING_VERSION = "aipm-0719-refined-20261117"
-NEUROMATICS_SCORING_VERSION = SCORING_VERSION + "-neuromatics"
+NEUROMATICS_SCORING_VERSION = selected_neuromatics.SCORING_VERSION
 MODEL_LABEL = "Модель 0.719 · 17.11.2026"
 PROTOCOL_VERSION = "latest-exact-inputs-20261001-v1"
 # Retain saved 3/5/10-run results; new analyses use three complete runs.
@@ -117,13 +118,19 @@ def message_artifact_hashes() -> dict[str, str]:
 @lru_cache(maxsize=2)
 def load_models(material_kind: str = "finished"):
     scoring_version_for(material_kind)
+    if material_kind == "neuromatics":
+        return selected_neuromatics.load_models(release_module())
     return release_module().load_models(material_kind)
 
 
 def artifact_hashes_for(material_kind: str = "finished") -> dict[str, str]:
     scoring_version_for(material_kind)
-    return {"release_20261117/" + key: value
-            for key, value in release_module().artifact_hashes().items()}
+    hashes = {"release_20261117/" + key: value
+              for key, value in release_module().artifact_hashes().items()}
+    if material_kind == "neuromatics":
+        hashes.update({"neuromatics_20261126/" + key: value
+                       for key, value in selected_neuromatics.artifact_hashes().items()})
+    return hashes
 
 
 @lru_cache(maxsize=1)
@@ -247,7 +254,7 @@ def score_feature_rows(feature_rows: dict[str, list[dict] | pd.DataFrame],
         scores=scores,
         classes=release_module().score_classes(scores),
         q_exponents=weights,
-        model_label=MODEL_LABEL,
+        model_label=selected_neuromatics.MODEL_LABEL if material_kind == "neuromatics" else MODEL_LABEL,
         per_repeat=per_repeat.to_dict("records"),
         feature_rows={task: frame.to_dict("records") for task, frame in original_frames.items()},
         model_inputs={task: model.heads[task].state["columns"] for task in MODEL_TASKS},

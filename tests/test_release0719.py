@@ -16,6 +16,17 @@ FIXTURES = json.loads((Path(__file__).parent / 'fixtures/aipm0719.json').read_te
 @pytest.mark.parametrize('fixture', FIXTURES,
                          ids=[f"{f['material_kind']}-{f['repeat_count']}" for f in FIXTURES])
 def test_export_parity_including_repeat_aggregation_and_classes(fixture):
+    if fixture['material_kind'] == 'neuromatics':
+        # This fixture describes the preserved original release, not N7.
+        # Keep checking its historical predictions without relabelling them
+        # as current selected-neuromatics results.
+        model = runtime.release_module().load_models('neuromatics')
+        actual = model.predict_repeats(*(fixture['frames'][task] for task in 'nmr'))
+        for expected in fixture['expected_per_repeat']:
+            row = actual.loc[actual.record.eq(expected['record']) & actual.repeat.eq(expected['repeat'])].iloc[0]
+            for name in ['noticeability', 'message_delivery', 'norm_ad_recall', 'OPM', 'Q']:
+                assert row[name] == pytest.approx(expected[name], rel=1e-12, abs=1e-14)
+        return
     for expected in fixture['expected_scores']:
         rows = {task: [row for row in values if row['record'] == expected['record']]
                 for task, values in fixture['frames'].items()}

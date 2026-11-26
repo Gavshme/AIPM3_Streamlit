@@ -64,8 +64,9 @@ def profile_rows(interpretation: dict) -> dict[str, list[dict]]:
     result = {}
     constants = {}
     if interpretation.get("material_kind") == "neuromatics":
-        from .neuromatics_mean_policy import load_policy
-        constants = load_policy()["constants"]
+        from .latest_runtime import load_models
+        constants = {task: head.neutralized_features
+                     for task, head in load_models("neuromatics").heads.items()}
     for task in ORDER:
         card = cards[task]
         drivers = [d for d in interpretation["details"][task]["drivers"]

@@ -1,0 +1,47 @@
+{
+  "scoring_version": "aipm-0719-refined-20261117-neuro-n7-actual-demo-pack-20261126",
+  "base_release": "aipm-0719-refined-20261117",
+  "base_commit": "c7da49586b96f5c3b95e33c314f13dd657ced43f",
+  "mixture": {
+    "svr": 0.98,
+    "cat": 0.02
+  },
+  "features": [
+    "character_close_up_seconds",
+    "is_celeb",
+    "monologue_to_camera",
+    "pack_shot_duration_seconds",
+    "panel__first_core_claim_time_band",
+    "product_demo_seconds",
+    "state_transformation_present"
+  ],
+  "training": "Frozen offline refits on original training rows, targets and hyperparameters. No paired neuro/video labels used for fitting. Only the two physical inputs removed. No fitting at inference.",
+  "policy": {
+    "physical_inputs": "fully excluded",
+    "product_demo_seconds": "actual original measurement",
+    "pack_shot_duration_seconds": "actual original measurement",
+    "character_close_up_seconds": "historical constant",
+    "monologue_to_camera": "original protocol, per-repeat; no audit overrides or majority",
+    "panel__first_core_claim_time_band": "original round_time_band=True",
+    "state_transformation_present": "original AIPM1 state_transformation"
+  },
+  "unchanged": [
+    "finished video heads and versions",
+    "neuromatics MD and R",
+    "OPM and Q formulas",
+    "class thresholds",
+    "extraction prompts"
+  ],
+  "selection_metrics": {
+    "n_pairs": 12,
+    "spearman": {
+      "N": 0.7132867132867133,
+      "OPM": 0.6783216783216783,
+      "Q": 0.8181818181818182
+    },
+    "N_class_matches": 7,
+    "independent_validation": false
+  },
+  "target_provenance": "Original full nine-input control refits reproduced source predictions exactly before removing physical columns. Some labels were recovered from archived fit data or frozen predictions; see local recovery_report.json for audit. Private caches, raw training tables, media and API credentials are not shipped.",
+  "privacy": "No training history, family identifiers or raw_y outcomes shipped in this bundle. Loader reuses the existing base release output-reference distribution; new-state files contain only inference preprocessing/specification parameters."
+}

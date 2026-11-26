@@ -1,0 +1,69 @@
+{
+  "spec": {
+    "task": "n",
+    "mode": "all",
+    "learner": "cat",
+    "fixed": [
+      "character_close_up_seconds",
+      "is_celeb",
+      "monologue_to_camera",
+      "pack_shot_duration_seconds",
+      "panel__first_core_claim_time_band",
+      "product_demo_seconds",
+      "state_transformation_present"
+    ],
+    "C": 10,
+    "gamma": 0.1,
+    "target": "rank",
+    "step": 0,
+    "repeat_training": true,
+    "clip_quantile": 0,
+    "scaler": "standard",
+    "round_time_band": true,
+    "audio_definition": "active_relative40",
+    "motion_definition": "pixel8_median",
+    "time_exposure_share": [
+      "character_close_up_seconds"
+    ],
+    "depth": 4,
+    "l2": 3
+  },
+  "columns": [
+    "character_close_up_seconds",
+    "is_celeb",
+    "monologue_to_camera",
+    "pack_shot_duration_seconds",
+    "panel__first_core_claim_time_band",
+    "product_demo_seconds",
+    "state_transformation_present"
+  ],
+  "median": [
+    0.2,
+    0.0,
+    0.0,
+    3.0,
+    1.0,
+    4.0,
+    0.0
+  ],
+  "center": [
+    0.16904860793179186,
+    0.0975609756097561,
+    0.3458980044345898,
+    3.4855875831485585,
+    1.0842572062084257,
+    4.643015521064301,
+    0.4656319290465632
+  ],
+  "scale": [
+    0.10014457959133255,
+    0.29672012342918036,
+    0.47566014649406846,
+    0.8164825310330801,
+    0.7276579478406113,
+    4.57253089658261,
+    0.4988174372442681
+  ],
+  "target_mean": 0.5,
+  "target_scale": 0.28790696772389573
+}

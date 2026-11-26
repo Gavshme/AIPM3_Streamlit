@@ -55,11 +55,10 @@ def test_user_rule_and_equal_video_means():
 
 def test_constant_inputs_cannot_change_scores_and_are_not_rounded(frames):
     model = runtime.load_models('neuromatics')
-    policy = load_policy()
     for task in ['n', 'r']:
         original = frames[task].copy(deep=True)
         changed = original.copy(deep=True)
-        for feature in policy['constants'][task]:
+        for feature in model.heads[task].neutralized_features:
             changed[feature] = [0., 1., 100.]
         np.testing.assert_array_equal(model.heads[task].predict(original), model.heads[task].predict(changed))
     for leaf in model.heads['r'].leaves:
@@ -101,7 +100,8 @@ def test_fixed_inputs_do_not_appear_as_video_findings(frames):
     from aipm3.latest_interpretation import build_latest_interpretation
     result = runtime.score_feature_rows(frames, material_kind='neuromatics', repeat_count=3)
     explanation = build_latest_interpretation(result)
-    for task, constants in load_policy()['constants'].items():
+    for task, head in runtime.load_models('neuromatics').heads.items():
+        constants = head.neutralized_features
         details = explanation['details'][task]
         assert not set(constants) & {d['feature'] for d in details['drivers']}
         assert details['additivity_error'] < 1e-9
